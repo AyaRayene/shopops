@@ -9,6 +9,8 @@ pipeline {
         REGISTRY    = "${AWS_ACCOUNT}.dkr.ecr.${AWS_REGION}.amazonaws.com"
         IMAGE       = "${REGISTRY}/retail-ui:${BUILD_NUMBER}"
         KUBECONFIG  = "${WORKSPACE}/kubeconfig"
+        TMPDIR          = '/var/lib/jenkins/tmp'
+        TRIVY_CACHE_DIR = '/var/lib/jenkins/.cache/trivy'
     }
 
     stages {
