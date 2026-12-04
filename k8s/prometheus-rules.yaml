@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: shopops-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: shopops.rules
+      rules:
+        - alert: PodCrashLooping
+          expr: max_over_time(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff", namespace="retail"}[1m]) >= 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Le pod {{ $labels.pod }} est en CrashLoopBackOff"
