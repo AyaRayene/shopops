@@ -49,6 +49,10 @@ resource "aws_instance" "jenkins" {
   associate_public_ip_address = true
   user_data                   = file("${path.module}/jenkins-userdata.sh")
 
+  lifecycle {
+    ignore_changes = [ami, user_data]
+  }
+
   root_block_device {
     volume_size = 30
     volume_type = "gp3"
@@ -58,5 +62,13 @@ resource "aws_instance" "jenkins" {
 }
 
 output "jenkins_url" {
-  value = "http://${aws_instance.jenkins.public_ip}:8080"
+  value = "http://${aws_eip.jenkins.public_ip}:8080"
+}
+
+# Adresse IP fixe pour Jenkins : le webhook GitHub ne change plus d'adresse
+resource "aws_eip" "jenkins" {
+  domain   = "vpc"
+  instance = aws_instance.jenkins.id
+
+  tags = { Name = "shopops-jenkins-eip" }
 }
