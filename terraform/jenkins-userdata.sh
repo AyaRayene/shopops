@@ -3,8 +3,8 @@
 set -x
 
 # Swap de 2 Go : la machine t3.small n'a que 2 Go de RAM, utile pour les builds Docker
-dd if=/dev/zero of=/swapfile bs=1M count=2048
-chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+dd if=/dev/zero of=/swapfile bs=1M count=3072
+chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo "/swapfile none swap sw 0 0" >> /etc/fstab
 
 # Java, Docker, Git
 dnf install -y java-21-amazon-corretto-headless docker git

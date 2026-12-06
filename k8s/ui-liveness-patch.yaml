@@ -1,0 +1,12 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: ui
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            failureThreshold: 3
